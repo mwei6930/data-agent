@@ -1,0 +1,24 @@
+[server]
+address = "127.0.0.1"
+headless = true
+maxUploadSize = 256
+folderWatchBlacklist = ["data", "release_data", "delivery_data", ".venv", ".python-runtime", ".pytest-work", "runtime", ".git"]
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+disableDataExport = true
+
+[theme]
+base = "light"
+primaryColor = "#45458e"
+backgroundColor = "#faf9f6"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#222334"
+font = "sans serif"
+
+[theme.sidebar]
+backgroundColor = "#f0ede7"
+secondaryBackgroundColor = "#faf9f6"

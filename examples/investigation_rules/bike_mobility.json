@@ -1,0 +1,41 @@
+{
+  "profile_id": "bike_mobility", "dataset_id": "asset_bike_hours", "label": "共享单车小时需求调查",
+  "source_table": "asset_data", "time_field": "observed_at", "frequency": "hour",
+  "coverage": ["2011-01-01", "2012-12-31"],
+  "metrics": {
+    "rentals": {"label": "总租借量", "unit": "次", "operation": "sum", "field": "rentals", "precision": 0},
+    "casual_rentals": {"label": "临时用户租借量", "unit": "次", "operation": "sum", "field": "casual_rentals", "precision": 0},
+    "registered_rentals": {"label": "注册用户租借量", "unit": "次", "operation": "sum", "field": "registered_rentals", "precision": 0},
+    "observed_hours": {"label": "有记录小时数", "unit": "小时", "operation": "count_rows", "precision": 0},
+    "rentals_per_hour": {"label": "每观测小时平均租借量", "unit": "次/观测小时", "operation": "ratio", "numerator": "rentals", "denominator": "observed_hours", "precision": 2}
+  },
+  "dimensions": {
+    "day_type": {"field": "day_type", "label": "工作日类型"},
+    "weather": {"field": "weather", "label": "天气分组"}
+  },
+  "quality": [
+    {"id": "required", "label": "小时键及用户计数非空", "kind": "not_null", "columns": ["observed_at", "rentals", "casual_rentals", "registered_rentals"]},
+    {"id": "hour_key", "label": "小时记录唯一", "kind": "unique", "columns": ["observed_at"]},
+    {"id": "rentals_valid", "label": "总租借量非负且有限", "kind": "range", "columns": ["rentals"], "minimum": 0},
+    {"id": "casual_valid", "label": "临时租借量非负", "kind": "range", "columns": ["casual_rentals"], "minimum": 0},
+    {"id": "registered_valid", "label": "注册租借量非负", "kind": "range", "columns": ["registered_rentals"], "minimum": 0},
+    {"id": "count_identity", "label": "总量等于注册加临时用户", "kind": "row_identity", "columns": ["rentals", "casual_rentals", "registered_rentals"]},
+    {"id": "day_types", "label": "工作日类型取值有效", "kind": "values", "columns": ["day_type"], "values": ["working_day", "non_working_day"]},
+    {"id": "weather_types", "label": "天气分组取值有效", "kind": "values", "columns": ["weather"], "values": ["clear", "mist", "light_precipitation", "heavy_precipitation"]},
+    {"id": "humidity", "label": "归一化湿度在零到一之间", "kind": "range", "columns": ["humidity"], "minimum": 0, "maximum": 1}
+  ],
+  "hypotheses": [
+    {"id": "drivers", "label": "分组同向拉动总指标变化", "kind": "dimension_driver"},
+    {"id": "user_components", "label": "租借量变化可由两类用户组成核算", "kind": "component_identity", "total": "rentals", "parts": ["casual_rentals", "registered_rentals"]},
+    {"id": "exposure_rate", "label": "观测小时数与每小时需求因素", "kind": "ratio_factors", "ratio": "rentals_per_hour"},
+    {"id": "causes", "label": "天气或营销活动是变化的因果根源", "kind": "missing_evidence", "note": "天气分组贡献不等于天气效应；缺少站点供给、停运、独立事件及实验或因果识别数据。"}
+  ],
+  "limitations": [
+    "数据是系统级小时汇总，没有站点或单次行程，不计算行程转化率。",
+    "缺失观测小时不补零；观测小时数不是停运或曝光的直接证明。",
+    "工作日与天气贡献及用户组成核算均为描述性分析，不能证明因果关系。",
+    "non_working_day 同时包含周末与节假日，不能单独解释成周末效应。",
+    "hour.csv 不包含时区偏移，按来源标注的本地日期小时比较，不推断 DST。",
+    "求和按六位小数的定点数计算，比值使用未舍入值；显示精度由指标配置决定。"
+  ]
+}

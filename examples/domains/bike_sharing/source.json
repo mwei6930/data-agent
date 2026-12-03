@@ -1,0 +1,8 @@
+{
+  "url": "https://archive.ics.uci.edu/static/public/275/bike%2Bsharing%2Bdataset.zip",
+  "sha256": "b70182d0d0508e9abbb79306ce5c0cec34869000f8220175ac83d11dbe845401",
+  "dataset_url": "https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset",
+  "doi": "10.24432/C5W894",
+  "license": "CC BY 4.0",
+  "citation": "Fanaee-T, H. (2013). Bike Sharing [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894."
+}

@@ -1,0 +1,10 @@
+{
+  "profile_id": "bike_mobility",
+  "metric": "rentals",
+  "baseline_start": "2012-09-01",
+  "baseline_end": "2012-09-30",
+  "current_start": "2012-10-01",
+  "current_end": "2012-10-31",
+  "max_drivers": 1,
+  "filters": {}
+}

@@ -1,0 +1,34 @@
+{
+  "profile_id": "olist_sales", "dataset_id": "olist", "label": "Olist 已送达业务调查",
+  "source_table": "fact_order_items", "time_field": "order_date", "frequency": "day",
+  "base_filters": {"order_status": "delivered"},
+  "metrics": {
+    "merchandise_amount": {"label": "已送达商品金额", "unit": "BRL", "operation": "sum", "field": "price", "precision": 2},
+    "order_count": {"label": "已送达订单数", "unit": "单", "operation": "count_distinct", "field": "order_id", "precision": 0},
+    "average_order_value": {"label": "客单价", "unit": "BRL/单", "operation": "ratio", "numerator": "merchandise_amount", "denominator": "order_count", "precision": 2}
+  },
+  "dimensions": {
+    "customer_state": {"field": "customer_state", "label": "地区"},
+    "product_category_name": {"field": "product_category_name", "label": "品类"}
+  },
+  "allocation": {"entity": "order_id", "weight": "price"},
+  "quality": [
+    {"id": "required", "label": "订单键与商品金额非空", "kind": "not_null", "columns": ["order_id", "order_item_id", "price"]},
+    {"id": "item_key", "label": "订单商品组合键唯一", "kind": "unique", "columns": ["order_id", "order_item_id"]},
+    {"id": "price_valid", "label": "商品金额非负且有限", "kind": "range", "columns": ["price"], "minimum": 0},
+    {"id": "region_consistency", "label": "每单对应同一地区", "kind": "functional_dependency", "columns": ["order_id", "customer_state"]},
+    {"id": "unknown_category", "label": "未知品类保留并提示", "kind": "not_values", "columns": ["product_category_name"], "values": ["unknown", ""], "severity": "warn"}
+  ],
+  "hypotheses": [
+    {"id": "drivers", "label": "分组同向拉动整体变化", "kind": "dimension_driver"},
+    {"id": "volume_value", "label": "商品金额的订单量与客单价因素", "kind": "ratio_factors", "ratio": "average_order_value"},
+    {"id": "events", "label": "促销、流量或退款导致变化", "kind": "missing_evidence", "note": "没有事件、曝光或实验数据，无法验证该因果假设。"}
+  ],
+  "limitations": [
+    "贡献与量价恒等式是描述性核算，不能证明因果关系。",
+    "历史最终订单状态按购买日期归属，无法还原当时履约时点。",
+    "质量检查限已授权、已送达商品明细；不替代原始流水线的跨表完整性检查。",
+    "去重订单归到当期商品金额最高的维度叶子；并非购买过某品类的重叠订单数。",
+    "求和按六位小数的定点数计算，比值保留原始精度用于贡献核算。"
+  ]
+}

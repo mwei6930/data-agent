@@ -1,0 +1,6 @@
+{
+  "asset_aviation_airports": {"classification": "public", "download": true},
+  "asset_aviation_runways": {"classification": "public", "download": true},
+  "asset_aviation_regions": {"classification": "public", "download": true},
+  "asset_aviation_countries": {"classification": "public", "download": true}
+}

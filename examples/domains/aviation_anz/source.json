@@ -1,0 +1,14 @@
+{
+  "commit": "2572ad98ddf81da25b61f91a9e2188d01017c6ea",
+  "countries": [
+    "AU",
+    "NZ"
+  ],
+  "license": "Public Domain",
+  "files": {
+    "countries.csv": "2a9dbee691125b0cdb8ceb5fe227c48c903f99c488963b8e53e2ab366521c639",
+    "regions.csv": "9220d6582b804cfdec8432e5bb21456699c9df8969bf5d8886beb62ff0b1318b",
+    "airports.csv": "a3bbdc1d7321c19e7a3ee6ddc7b570850fdfa56f6357c30bae9600cef08637be",
+    "runways.csv": "e1026851f59e3714c2074432e469aeb9c3b83908315cfa547f353ae607f74a1d"
+  }
+}

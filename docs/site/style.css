@@ -1,0 +1,51 @@
+:root {color-scheme:light; --ink:#101b2b; --dim:#41516a; --line:#cfdae5; --paper:#f4f8fa; --white:#fff; --accent:#006458; --accent2:#225d9e; --fill:#e1f4ed; --bar-track:#e7eef3}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font:1rem/1.65 system-ui,"Microsoft YaHei","PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}
+a{color:var(--accent2);text-underline-offset:.22em} button,select{font:inherit} button{cursor:pointer} :focus-visible{outline:3px solid #027ca8;outline-offset:3px}
+.wrap{width:min(1080px,calc(100% - 36px));margin-inline:auto}
+header{background:#132237;color:#fff;border-bottom:4px solid #69c9b4}
+nav{display:flex;justify-content:space-between;gap:1.1rem;flex-wrap:wrap;align-items:center;padding:.8rem 0;border-bottom:1px solid #496077}
+nav span{font-weight:750} nav a{color:#e1f7ff}
+.links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
+.hero{padding:clamp(2rem,5vw,4rem) 0}
+.hero h1{font-size:clamp(2.5rem,7vw,4.75rem);line-height:1.08;letter-spacing:-.045em;margin:0 0 .65rem}
+.hero p{font-size:clamp(1rem,2vw,1.27rem);color:#daebf7;margin:0;max-width:48rem}
+.hero .tags{margin-top:1.3rem;display:flex;gap:.5rem;flex-wrap:wrap;font-size:.88rem}
+.tags span{border:1px solid #61788f;padding:.15rem .55rem;border-radius:.3rem}
+main{padding:2.2rem 0 3rem}
+section+section{margin-top:2.35rem}
+h2{font-size:clamp(1.45rem,4vw,2rem);margin:0 0 .35rem;line-height:1.23}
+h3{font-size:1.15rem;line-height:1.4;margin:.1rem 0 .55rem}
+p{margin:.5rem 0 .9rem}
+.dim,small{color:var(--dim)}
+small{font-size:.88rem}
+.panel{background:#fff;border:1px solid var(--line);border-radius:.65rem;padding:clamp(1rem,3vw,1.65rem)}
+.choices{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.15rem 0}
+.choices button{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.47rem .8rem;color:var(--ink)}
+.choices button[aria-pressed="true"]{border-color:var(--accent);background:var(--fill);color:#004335;font-weight:700}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.stats strong{display:block;font-size:clamp(1.42rem,3vw,2.15rem);color:var(--accent);line-height:1.25;font-variant-numeric:tabular-nums;margin:.25rem 0 .35rem}
+.stats div{padding:1rem;background:#fff;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:.42rem}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .8rem;margin:.5rem 0}
+dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+figure{margin:0}.bars{display:grid;gap:.52rem;margin:.8rem 0}
+.bar{display:grid;grid-template-columns:minmax(9ch,auto) minmax(0,1fr) 5.5ch;align-items:center;gap:.65rem}
+.track{background:var(--bar-track);height:1.1rem;border-radius:.14rem}
+.track span{display:block;height:100%;border-radius:.14rem;background:var(--accent2)}
+.bar:nth-child(3) .track span{background:var(--accent)}
+.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:.38rem .55rem}
+.table-scroll{overflow:auto}
+summary{cursor:pointer;font-weight:650;color:var(--accent2)}
+details{margin-top:.75rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eef4f8;padding:.65rem;border-radius:.3rem;font-size:.89rem}
+.step{margin:.65rem 0;padding:.8rem 1rem;border-left:3px solid #5f9cc2;background:#eff5fa}
+.output{padding:.75rem 1rem;background:var(--fill);border-radius:.35rem}
+.workflow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;padding:0;list-style:none;margin:.8rem 0 0}
+.workflow li{background:#fff;border-top:3px solid #2c778d;padding:.8rem 1rem}
+.workflow b{display:block;margin-bottom:.4rem}
+footer{border-top:1px solid var(--line);padding:1.1rem 0}
+@media(max-width:680px){.split{grid-template-columns:1fr}.stats,.workflow{grid-template-columns:1fr 1fr}.wrap{width:calc(100% - 28px)}}
+@media(max-width:400px){.stats{grid-template-columns:1fr}}

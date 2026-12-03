@@ -1,0 +1,67 @@
+[project]
+name = "olist-data-agent"
+version = "0.1.0"
+description = "A traceable Olist analytics agent with immutable data snapshots"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "duckdb>=1.4,<3",
+  "filelock>=3.16,<4",
+  "graphql-core>=3.2,<4",
+  "httpx>=0.28,<1",
+  "jsonschema>=4.23,<5",
+  "langgraph>=1,<2",
+  "networkx>=3.4,<4",
+  "openpyxl>=3.1,<4",
+  "pandas>=2.2,<4",
+  "plotly>=6,<7",
+  "pyarrow>=18,<24",
+  "pydantic>=2.10,<3",
+  "python-docx>=1.2,<2",
+  "python-dotenv>=1,<2",
+  "python-pptx>=1,<2",
+  "reportlab>=4.4,<5",
+  "sqlglot>=27,<32",
+  "streamlit>=1.45,<2",
+  "typer>=0.16,<1",
+  "xlrd>=2,<3",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.optional-dependencies]
+databases = ["psycopg[binary,pool]>=3.2,<4", "PyMySQL>=1.1,<2"]
+sso = ["Authlib>=1.3.2,<2"]
+ha = ["patroni[etcd3]==4.1.5", "psycopg[binary,pool]>=3.2,<4", "cryptography>=44,<51"]
+operations = ["prometheus-client>=0.23,<1", "psutil>=7,<8", "PyYAML>=6,<7"]
+warehouse = [
+    "clickhouse-connect>=0.8,<2",
+    "databricks-sql-connector>=4,<5",
+    "google-cloud-bigquery>=3,<4",
+    "impyla>=0.21,<1",
+    "oracledb>=3,<5",
+    "pyodbc>=5,<6",
+    "snowflake-connector-python>=3,<5",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/data_agent"]
+
+[project.scripts]
+data-agent = "data_agent.cli:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest-work"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

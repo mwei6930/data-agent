@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Agent · 项目成果</title>
+<meta name="description" content="用自然语言追问业务指标，查看筛选、计算过程和数据来源。">
+<link rel="stylesheet" href="site/style.css">
+<script src="site/results.js" defer></script><script src="site/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="项目导航"><span>Data Agent</span><div class="links">
+<a href="https://github.com/mwei6930/data-agent">GitHub 源码</a>
+<a href="https://github.com/mwei6930/data-agent/blob/main/docs/evaluation.md">完整评测口径</a>
+</div></nav>
+<div class="hero"><h1>Data Agent</h1><p>用自然语言追问业务指标，查看筛选、计算过程和数据来源。</p><div class="tags"><span>Python</span><span>LangGraph</span><span>Streamlit</span><span>DuckDB</span><span>PostgreSQL</span></div></div>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="demo-title">
+<h2 id="demo-title">体验多轮问数</h2>
+<p class="dim">这里回放 Olist 公开数据上的本机实测。脚本提供模型动作，后端执行真实查询和历史证据读取。网页回放不会调用模型。</p>
+<div class="choices" id="examples" role="group" aria-label="回放案例"></div>
+<div class="panel"><div class="split"><div id="dialogue"></div><div id="evidence"></div></div><p class="dim" id="status" role="status"></p></div>
+<noscript>启用 JavaScript 浏览回放。也可从页面上方打开完整评测。</noscript>
+</section>
+<section aria-labelledby="eval-title">
+<h2 id="eval-title">怎样验证</h2>
+<div class="stats">
+<div>真实模型 · 同批 24 题<strong>19/24 → 24/24</strong><small>取数、答复和会话状态均通过的题数</small></div>
+<div>真实模型 · 独立新题首测<strong>15/20</strong><small>两类业务各 10 题，独立 SQL / CSV 对账</small></div>
+<div>本机并发 · 端到端 P95<strong>30.5s → 9.4s</strong><small>峰值 8 路在途，同题配对 8 次</small></div>
+</div>
+</section>
+<section aria-labelledby="arch-title">
+<h2 id="arch-title">问答如何落到数据</h2>
+<ol class="workflow"><li><b>接入与发布</b>对齐订单、明细、商品和客户，发布 DuckDB 快照。</li><li><b>恢复会话</b>继承已确认的时间、地区、指标和分组。</li><li><b>执行与校验</b>将版本化指标编译成只读查询，校验权限和数据范围。</li><li><b>交付与溯源</b>展示结果、快照和查询。支持看板、导出与变化调查。</li></ol>
+</section>
+</main><footer><div class="wrap dim">数据源 <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce">Olist 电商</a> · <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">UCI 共享单车</a></div></footer></body></html>

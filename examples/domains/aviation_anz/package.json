@@ -1,0 +1,621 @@
+{
+  "package_id": "aviation_anz",
+  "label": "澳新航空设施分析",
+  "description": "OurAirports 固定版本中的 AU/NZ 全部设施和关联起降面、行政区、国家；静态名录，没有交易日期。",
+  "anchor": "airports",
+  "tables": {
+    "countries": {
+      "asset": "aviation_countries",
+      "file": "countries.csv",
+      "label": "国家目录",
+      "description": "澳大利亚与新西兰的国家代码和名称维表。",
+      "terms": [
+        "国家目录",
+        "countries",
+        "国家"
+      ],
+      "tags": [
+        "航空",
+        "澳新",
+        "OurAirports"
+      ],
+      "dtypes": {
+        "id": "Int64",
+        "code": "string",
+        "name": "string",
+        "continent": "string",
+        "wikipedia_link": "string",
+        "keywords": "string"
+      },
+      "descriptions": {
+        "id": "数据源持久标识",
+        "code": "国家或行政区业务代码",
+        "name": "名称",
+        "continent": "continent",
+        "wikipedia_link": "wikipedia_link",
+        "keywords": "keywords"
+      },
+      "primary_key": [
+        "id"
+      ],
+      "grants": {
+        "$owner": {
+          "columns": [
+            "id",
+            "code",
+            "name",
+            "continent",
+            "wikipedia_link",
+            "keywords"
+          ]
+        },
+        "aviation_sydney": {
+          "columns": [
+            "id",
+            "code",
+            "name",
+            "continent"
+          ],
+          "where_equals": {
+            "code": "AU"
+          }
+        },
+        "aviation_wellington": {
+          "columns": [
+            "id",
+            "code",
+            "name",
+            "continent",
+            "wikipedia_link",
+            "keywords"
+          ],
+          "where_equals": {
+            "code": "NZ"
+          }
+        }
+      }
+    },
+    "regions": {
+      "asset": "aviation_regions",
+      "file": "regions.csv",
+      "label": "行政区目录",
+      "description": "机场所在行政区；使用 code 关联，不把行政区编号当作国家代码。",
+      "terms": [
+        "行政区目录",
+        "regions",
+        "行政区",
+        "区域"
+      ],
+      "tags": [
+        "航空",
+        "澳新",
+        "OurAirports"
+      ],
+      "dtypes": {
+        "id": "Int64",
+        "code": "string",
+        "local_code": "string",
+        "name": "string",
+        "continent": "string",
+        "iso_country": "string",
+        "wikipedia_link": "string",
+        "keywords": "string"
+      },
+      "descriptions": {
+        "id": "数据源持久标识",
+        "code": "国家或行政区业务代码",
+        "local_code": "local_code",
+        "name": "名称",
+        "continent": "continent",
+        "iso_country": "所属国家代码",
+        "wikipedia_link": "wikipedia_link",
+        "keywords": "keywords"
+      },
+      "primary_key": [
+        "id"
+      ],
+      "grants": {
+        "$owner": {
+          "columns": [
+            "id",
+            "code",
+            "local_code",
+            "name",
+            "continent",
+            "iso_country",
+            "wikipedia_link",
+            "keywords"
+          ]
+        },
+        "aviation_sydney": {
+          "columns": [
+            "id",
+            "code",
+            "local_code",
+            "name",
+            "continent",
+            "iso_country"
+          ],
+          "where_equals": {
+            "code": "AU-NSW"
+          }
+        },
+        "aviation_wellington": {
+          "columns": [
+            "id",
+            "code",
+            "local_code",
+            "name",
+            "continent",
+            "iso_country",
+            "wikipedia_link",
+            "keywords"
+          ],
+          "where_equals": {
+            "code": "NZ-WGN"
+          }
+        }
+      }
+    },
+    "airports": {
+      "asset": "aviation_airports",
+      "file": "airports.csv",
+      "label": "航空设施目录",
+      "description": "机场、直升机场、水上机场及关闭设施的登记档案；每行一个航空设施，非航班记录。",
+      "terms": [
+        "航空设施目录",
+        "airports",
+        "机场",
+        "航空设施"
+      ],
+      "tags": [
+        "航空",
+        "澳新",
+        "OurAirports"
+      ],
+      "dtypes": {
+        "id": "Int64",
+        "ident": "string",
+        "type": "string",
+        "name": "string",
+        "latitude_deg": "Float64",
+        "longitude_deg": "Float64",
+        "elevation_ft": "Float64",
+        "continent": "string",
+        "iso_country": "string",
+        "iso_region": "string",
+        "municipality": "string",
+        "scheduled_service": "string",
+        "icao_code": "string",
+        "iata_code": "string",
+        "gps_code": "string",
+        "local_code": "string",
+        "home_link": "string",
+        "wikipedia_link": "string",
+        "keywords": "string"
+      },
+      "descriptions": {
+        "id": "数据源持久标识",
+        "ident": "航空设施业务代码",
+        "type": "航空设施类型",
+        "name": "名称",
+        "latitude_deg": "纬度",
+        "longitude_deg": "经度",
+        "elevation_ft": "航空设施海拔，英尺",
+        "continent": "continent",
+        "iso_country": "所属国家代码",
+        "iso_region": "所属行政区业务代码",
+        "municipality": "municipality",
+        "scheduled_service": "是否登记定期服务；不是航班量",
+        "icao_code": "icao_code",
+        "iata_code": "iata_code",
+        "gps_code": "gps_code",
+        "local_code": "local_code",
+        "home_link": "home_link",
+        "wikipedia_link": "wikipedia_link",
+        "keywords": "keywords"
+      },
+      "primary_key": [
+        "id"
+      ],
+      "grants": {
+        "$owner": {
+          "columns": [
+            "id",
+            "ident",
+            "type",
+            "name",
+            "latitude_deg",
+            "longitude_deg",
+            "elevation_ft",
+            "continent",
+            "iso_country",
+            "iso_region",
+            "municipality",
+            "scheduled_service",
+            "icao_code",
+            "iata_code",
+            "gps_code",
+            "local_code",
+            "home_link",
+            "wikipedia_link",
+            "keywords"
+          ]
+        },
+        "aviation_sydney": {
+          "columns": [
+            "id",
+            "ident",
+            "type",
+            "name",
+            "continent",
+            "iso_country",
+            "iso_region",
+            "municipality",
+            "scheduled_service",
+            "icao_code",
+            "iata_code",
+            "gps_code",
+            "local_code"
+          ],
+          "where_equals": {
+            "id": 27145
+          }
+        },
+        "aviation_wellington": {
+          "columns": [
+            "id",
+            "ident",
+            "type",
+            "name",
+            "latitude_deg",
+            "longitude_deg",
+            "elevation_ft",
+            "continent",
+            "iso_country",
+            "iso_region",
+            "municipality",
+            "scheduled_service",
+            "icao_code",
+            "iata_code",
+            "gps_code",
+            "local_code",
+            "home_link",
+            "wikipedia_link",
+            "keywords"
+          ],
+          "where_equals": {
+            "id": 5063
+          }
+        }
+      }
+    },
+    "runways": {
+      "asset": "aviation_runways",
+      "file": "runways.csv",
+      "label": "跑道与起降面目录",
+      "description": "每行一个起降面记录，包括跑道、直升机坪及水面，可有关闭记录；长度单位为英尺。",
+      "terms": [
+        "跑道与起降面目录",
+        "runways",
+        "跑道",
+        "起降面"
+      ],
+      "tags": [
+        "航空",
+        "澳新",
+        "OurAirports"
+      ],
+      "dtypes": {
+        "id": "Int64",
+        "airport_ref": "Int64",
+        "airport_ident": "string",
+        "length_ft": "Float64",
+        "width_ft": "Float64",
+        "surface": "string",
+        "lighted": "Int64",
+        "closed": "Int64",
+        "le_ident": "string",
+        "le_latitude_deg": "string",
+        "le_longitude_deg": "string",
+        "le_elevation_ft": "string",
+        "le_heading_degT": "string",
+        "le_displaced_threshold_ft": "string",
+        "he_ident": "string",
+        "he_latitude_deg": "string",
+        "he_longitude_deg": "string",
+        "he_elevation_ft": "string",
+        "he_heading_degT": "string",
+        "he_displaced_threshold_ft": "string"
+      },
+      "descriptions": {
+        "id": "数据源持久标识",
+        "airport_ref": "所属航空设施的 id 外键",
+        "airport_ident": "航空设施业务代码",
+        "length_ft": "起降面长度，英尺；空值表示未记录",
+        "width_ft": "起降面宽度，英尺",
+        "surface": "surface",
+        "lighted": "是否有照明，1/0",
+        "closed": "是否标记关闭，1/0",
+        "le_ident": "le_ident",
+        "le_latitude_deg": "le_latitude_deg",
+        "le_longitude_deg": "le_longitude_deg",
+        "le_elevation_ft": "le_elevation_ft",
+        "le_heading_degT": "le_heading_degT",
+        "le_displaced_threshold_ft": "le_displaced_threshold_ft",
+        "he_ident": "he_ident",
+        "he_latitude_deg": "he_latitude_deg",
+        "he_longitude_deg": "he_longitude_deg",
+        "he_elevation_ft": "he_elevation_ft",
+        "he_heading_degT": "he_heading_degT",
+        "he_displaced_threshold_ft": "he_displaced_threshold_ft"
+      },
+      "primary_key": [
+        "id"
+      ],
+      "grants": {
+        "$owner": {
+          "columns": [
+            "id",
+            "airport_ref",
+            "airport_ident",
+            "length_ft",
+            "width_ft",
+            "surface",
+            "lighted",
+            "closed",
+            "le_ident",
+            "le_latitude_deg",
+            "le_longitude_deg",
+            "le_elevation_ft",
+            "le_heading_degt",
+            "le_displaced_threshold_ft",
+            "he_ident",
+            "he_latitude_deg",
+            "he_longitude_deg",
+            "he_elevation_ft",
+            "he_heading_degt",
+            "he_displaced_threshold_ft"
+          ]
+        },
+        "aviation_sydney": {
+          "columns": [
+            "id",
+            "airport_ref",
+            "airport_ident",
+            "length_ft",
+            "surface",
+            "lighted",
+            "closed"
+          ],
+          "where_equals": {
+            "airport_ref": 27145
+          }
+        },
+        "aviation_wellington": {
+          "columns": [
+            "id",
+            "airport_ref",
+            "airport_ident",
+            "length_ft",
+            "width_ft",
+            "surface",
+            "lighted",
+            "closed",
+            "le_ident",
+            "le_latitude_deg",
+            "le_longitude_deg",
+            "le_elevation_ft",
+            "le_heading_degt",
+            "le_displaced_threshold_ft",
+            "he_ident",
+            "he_latitude_deg",
+            "he_longitude_deg",
+            "he_elevation_ft",
+            "he_heading_degt",
+            "he_displaced_threshold_ft"
+          ],
+          "where_equals": {
+            "airport_ref": 5063
+          }
+        }
+      }
+    }
+  },
+  "semantic": {
+    "tables": {
+      "countries": "asset_aviation_countries",
+      "regions": "asset_aviation_regions",
+      "airports": "asset_aviation_airports",
+      "runways": "asset_aviation_runways"
+    },
+    "concepts": {
+      "country": {
+        "field": "countries.name",
+        "label": "国家",
+        "aliases": [
+          "国别"
+        ]
+      },
+      "region": {
+        "field": "regions.name",
+        "label": "行政区",
+        "aliases": [
+          "地区",
+          "区域"
+        ],
+        "parent": "country"
+      },
+      "facility_type": {
+        "field": "airports.type",
+        "label": "设施类型",
+        "aliases": [
+          "机场类型"
+        ]
+      },
+      "surface": {
+        "field": "runways.surface",
+        "label": "起降面材质",
+        "aliases": [
+          "跑道材质"
+        ]
+      },
+      "longitude": {
+        "field": "airports.longitude_deg",
+        "label": "经度",
+        "aliases": []
+      }
+    },
+    "relationships": [
+      {
+        "left": "runways",
+        "right": "airports",
+        "keys": [
+          [
+            "airport_ref",
+            "id"
+          ]
+        ]
+      },
+      {
+        "left": "airports",
+        "right": "regions",
+        "keys": [
+          [
+            "iso_region",
+            "code"
+          ]
+        ]
+      },
+      {
+        "left": "regions",
+        "right": "countries",
+        "keys": [
+          [
+            "iso_country",
+            "code"
+          ]
+        ]
+      }
+    ],
+    "kpis": {
+      "airport_count": {
+        "label": "航空设施记录数",
+        "aliases": [
+          "机场数量",
+          "机场记录数"
+        ],
+        "description": "所有登记类型的设施数，包括直升机场、水上机场和关闭设施。不是航班量。",
+        "root": "airports",
+        "operation": "count_distinct",
+        "field": "airports.id",
+        "unit": "处",
+        "precision": 0
+      },
+      "fixed_wing_airport_count": {
+        "label": "固定翼机场记录数",
+        "root": "airports",
+        "operation": "count_distinct",
+        "field": "airports.id",
+        "filters": [
+          {
+            "field": "airports.type",
+            "op": "in",
+            "value": [
+              "small_airport",
+              "medium_airport",
+              "large_airport"
+            ]
+          }
+        ],
+        "unit": "处",
+        "precision": 0
+      },
+      "runway_count": {
+        "label": "起降面记录数",
+        "aliases": [
+          "跑道记录数",
+          "起降场地数"
+        ],
+        "description": "按起降面粒度计数，包括关闭记录、直升机坪和水面。",
+        "root": "runways",
+        "operation": "count_rows",
+        "unit": "条",
+        "precision": 0
+      },
+      "open_runway_count": {
+        "label": "未标记关闭起降面数",
+        "aliases": [
+          "开放起降面数"
+        ],
+        "root": "runways",
+        "operation": "count_rows",
+        "filters": [
+          {
+            "field": "runways.closed",
+            "value": 0
+          }
+        ],
+        "unit": "条",
+        "precision": 0
+      },
+      "average_length_ft": {
+        "label": "已知起降面平均长度",
+        "aliases": [
+          "平均跑道长度"
+        ],
+        "root": "runways",
+        "operation": "avg",
+        "field": "runways.length_ft",
+        "filters": [
+          {
+            "field": "runways.length_ft",
+            "op": "gt",
+            "value": 0
+          }
+        ],
+        "unit": "英尺",
+        "precision": 2
+      },
+      "lighted_runway_count": {
+        "label": "未关闭且有照明起降面数",
+        "root": "runways",
+        "operation": "count_rows",
+        "filters": [
+          {
+            "field": "runways.closed",
+            "value": 0
+          },
+          {
+            "field": "runways.lighted",
+            "value": 1
+          }
+        ],
+        "unit": "条",
+        "precision": 0
+      },
+      "lighted_ratio": {
+        "label": "未关闭起降面照明覆盖率",
+        "aliases": [
+          "照明覆盖率"
+        ],
+        "root": "runways",
+        "operation": "ratio",
+        "operands": [
+          "lighted_runway_count",
+          "open_runway_count"
+        ],
+        "unit": "比例",
+        "precision": 4
+      },
+      "average_elevation_ft": {
+        "label": "航空设施平均海拔",
+        "root": "airports",
+        "operation": "avg",
+        "field": "airports.elevation_ft",
+        "unit": "英尺",
+        "precision": 2
+      }
+    }
+  }
+}

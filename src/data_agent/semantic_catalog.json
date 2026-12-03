@@ -1,0 +1,144 @@
+{
+  "catalog_version": "2026-11-04.1",
+  "metric_version": "olist_delivered_v1",
+  "source_table": "fact_order_items",
+  "grain": "每个 order_id 与 order_item_id 一条商品明细",
+  "date_basis": "订单购买日期 order_date；使用历史最终快照的订单状态",
+  "base_filters": {
+    "order_status": "delivered"
+  },
+  "default_scope": {
+    "dates": "所有已发布历史",
+    "state": "全部",
+    "category": "全部",
+    "group_by": "不分组"
+  },
+  "clarify_terms": [
+    "GMV",
+    "Revenue",
+    "营收",
+    "净收入",
+    "利润",
+    "转化率",
+    "销量"
+  ],
+  "dimensions": [
+    {
+      "id": "order_date",
+      "label": "日期",
+      "aliases": [
+        "按日期",
+        "按天",
+        "每天",
+        "逐日"
+      ]
+    },
+    {
+      "id": "customer_state",
+      "label": "州",
+      "aliases": [
+        "按州",
+        "各州",
+        "按地区"
+      ]
+    },
+    {
+      "id": "product_category_name",
+      "label": "品类",
+      "aliases": [
+        "按品类",
+        "各品类",
+        "每个品类",
+        "按商品类别"
+      ]
+    }
+  ],
+  "state_aliases": {
+    "圣保罗": "SP",
+    "里约热内卢": "RJ"
+  },
+  "metrics": [
+    {
+      "id": "merchandise_amount",
+      "label": "商品金额",
+      "description": "最终快照已送达订单的商品明细价格合计，不含运费。",
+      "aliases": [
+        "已送达商品金额",
+        "商品金额",
+        "销售额",
+        "销售金额",
+        "卖了多少钱"
+      ],
+      "unit": "BRL",
+      "precision": 2,
+      "operation": "sum",
+      "column": "price",
+      "examples": [
+        "2018年1月SP州的已送达商品金额是多少？",
+        "按州统计2018年1月的商品金额。"
+      ]
+    },
+    {
+      "id": "order_count",
+      "label": "订单数",
+      "description": "相同筛选范围内，已送达订单的 order_id 去重计数；跨品类结果不可简单相加。",
+      "aliases": [
+        "已送达订单数",
+        "订单数",
+        "订单数量",
+        "订单量",
+        "多少订单",
+        "多少单",
+        "多少已送达订单"
+      ],
+      "unit": "单",
+      "precision": 0,
+      "operation": "count_distinct",
+      "column": "order_id",
+      "examples": [
+        "2018年1月RJ州有多少已送达订单？",
+        "按品类统计已送达订单数。"
+      ]
+    },
+    {
+      "id": "average_order_value",
+      "label": "客单价",
+      "description": "同范围已送达商品金额除以去重订单数；分母为零时返回空值。",
+      "aliases": [
+        "客单价",
+        "平均订单金额",
+        "平均每单金额",
+        "平均每单多少钱"
+      ],
+      "unit": "BRL/单",
+      "precision": 2,
+      "operation": "ratio",
+      "numerator": "merchandise_amount",
+      "denominator": "order_count",
+      "examples": [
+        "2018年1月SP州的客单价是多少？",
+        "按州比较已送达订单的客单价。"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "query_merchandise_amount",
+      "metric": "merchandise_amount",
+      "name": "查询已送达商品金额",
+      "description": "按日期、州和品类筛选或分组查询商品金额。"
+    },
+    {
+      "id": "query_order_count",
+      "metric": "order_count",
+      "name": "查询已送达订单数",
+      "description": "在相同筛选范围内按订单去重，支持分组。"
+    },
+    {
+      "id": "query_average_order_value",
+      "metric": "average_order_value",
+      "name": "查询已送达客单价",
+      "description": "按统一口径查询金额与去重订单数的比值。"
+    }
+  ]
+}

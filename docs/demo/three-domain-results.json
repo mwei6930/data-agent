@@ -1,0 +1,437 @@
+{
+  "date": "2026-12-03",
+  "model": "deepseek-flash",
+  "domains": [
+    {
+      "dataset": "olist",
+      "turns": [
+        {
+          "question": "BA 州 2018-04-03 到 04-05 的已送达订单，按购买日逐天看去重结果。",
+          "reference_from_csv": [
+            {
+              "order_count": 8,
+              "order_date": "2018-04-03"
+            },
+            {
+              "order_count": 7,
+              "order_date": "2018-04-04"
+            },
+            {
+              "order_count": 8,
+              "order_date": "2018-04-05"
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_7ecc52e10a81422c9f4c",
+            "request": {
+              "end_date": "2018-04-05",
+              "group_by": [
+                "order_date"
+              ],
+              "metric": "order_count",
+              "start_date": "2018-04-03",
+              "state": "BA"
+            },
+            "rows": [
+              {
+                "order_count": 8,
+                "order_date": "2018-04-03"
+              },
+              {
+                "order_count": 7,
+                "order_date": "2018-04-04"
+              },
+              {
+                "order_count": 8,
+                "order_date": "2018-04-05"
+              }
+            ],
+            "snapshot_id": "snap_d5a321aca743444f801b",
+            "sql": "SELECT order_date,count(DISTINCT order_id) AS order_count FROM fact_order_items WHERE order_status='delivered' AND order_date >= DATE '2018-04-03' AND order_date <= DATE '2018-04-05' AND customer_state='BA' GROUP BY order_date ORDER BY order_date",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": false
+        },
+        {
+          "question": "州和时间都留着，把日维度删掉，我只看这段时间的去重单量。",
+          "reference_from_csv": [
+            {
+              "order_count": 23
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_546126c7b43a420db633",
+            "request": {
+              "end_date": "2018-04-05",
+              "group_by": [],
+              "metric": "order_count",
+              "start_date": "2018-04-03",
+              "state": "BA"
+            },
+            "rows": [
+              {
+                "order_count": 23
+              }
+            ],
+            "snapshot_id": "snap_d5a321aca743444f801b",
+            "sql": "SELECT count(DISTINCT order_id) AS order_count FROM fact_order_items WHERE order_status='delivered' AND order_date >= DATE '2018-04-03' AND order_date <= DATE '2018-04-05' AND customer_state='BA'",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        },
+        {
+          "question": "日期和州照旧，改查已送达商品金额合计，不含运费。",
+          "reference_from_csv": [
+            {
+              "merchandise_amount": "4426.09"
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_3e93d8d3f9b24cb99537",
+            "request": {
+              "end_date": "2018-04-05",
+              "group_by": [],
+              "metric": "merchandise_amount",
+              "start_date": "2018-04-03",
+              "state": "BA"
+            },
+            "rows": [
+              {
+                "merchandise_amount": "4426.09"
+              }
+            ],
+            "snapshot_id": "snap_d5a321aca743444f801b",
+            "sql": "SELECT CAST(coalesce(sum(price),0) AS DECIMAL(18,2)) AS merchandise_amount FROM fact_order_items WHERE order_status='delivered' AND order_date >= DATE '2018-04-03' AND order_date <= DATE '2018-04-05' AND customer_state='BA'",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        }
+      ]
+    },
+    {
+      "dataset": "asset_bike_hours",
+      "turns": [
+        {
+          "question": "2012-05-01 到 2012-05-07，按观测日期逐日统计总租借量。",
+          "reference_from_csv": [
+            {
+              "observation_date": "2012-05-01",
+              "rentals": 5740
+            },
+            {
+              "observation_date": "2012-05-02",
+              "rentals": 6169
+            },
+            {
+              "observation_date": "2012-05-03",
+              "rentals": 6421
+            },
+            {
+              "observation_date": "2012-05-04",
+              "rentals": 6296
+            },
+            {
+              "observation_date": "2012-05-05",
+              "rentals": 6883
+            },
+            {
+              "observation_date": "2012-05-06",
+              "rentals": 6359
+            },
+            {
+              "observation_date": "2012-05-07",
+              "rentals": 6273
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_0c350beaddf14370a218",
+            "request": {
+              "date_grain": null,
+              "end_date": "2012-05-07",
+              "filters": [],
+              "group_by": [
+                "observation_date"
+              ],
+              "kpi": "rentals",
+              "start_date": "2012-05-01"
+            },
+            "rows": [
+              {
+                "observation_date": "2012-05-01",
+                "rentals": 5740
+              },
+              {
+                "observation_date": "2012-05-02",
+                "rentals": 6169
+              },
+              {
+                "observation_date": "2012-05-03",
+                "rentals": 6421
+              },
+              {
+                "observation_date": "2012-05-04",
+                "rentals": 6296
+              },
+              {
+                "observation_date": "2012-05-05",
+                "rentals": 6883
+              },
+              {
+                "observation_date": "2012-05-06",
+                "rentals": 6359
+              },
+              {
+                "observation_date": "2012-05-07",
+                "rentals": 6273
+              }
+            ],
+            "snapshot_id": "snap_005d9747b8d645e08c25",
+            "sql": "SELECT \"hours\".\"observation_date\" AS \"observation_date\", round((sum(\"hours\".\"rentals\")), 0) AS \"rentals\" FROM \"hours\" WHERE CAST(\"hours\".\"observation_date\" AS DATE) >= DATE '2012-05-01' AND CAST(\"hours\".\"observation_date\" AS DATE) < DATE '2012-05-07' + INTERVAL 1 DAY GROUP BY 1 ORDER BY 1",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        },
+        {
+          "question": "日期范围保留，取消按日分组，只给这段时间的总租借量。",
+          "reference_from_csv": [
+            {
+              "rentals": 44141
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_3d52e0d6435140fbb3b8",
+            "request": {
+              "date_grain": null,
+              "end_date": "2012-05-07",
+              "filters": [],
+              "group_by": [],
+              "kpi": "rentals",
+              "start_date": "2012-05-01"
+            },
+            "rows": [
+              {
+                "rentals": 44141
+              }
+            ],
+            "snapshot_id": "snap_005d9747b8d645e08c25",
+            "sql": "SELECT round((sum(\"hours\".\"rentals\")), 0) AS \"rentals\" FROM \"hours\" WHERE CAST(\"hours\".\"observation_date\" AS DATE) >= DATE '2012-05-01' AND CAST(\"hours\".\"observation_date\" AS DATE) < DATE '2012-05-07' + INTERVAL 1 DAY",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        },
+        {
+          "question": "日期和统计范围照旧，把指标切换成注册用户租借量，给一个合计。",
+          "reference_from_csv": [
+            {
+              "registered_rentals": 35349
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_0917426801e440c0ac3a",
+            "request": {
+              "date_grain": null,
+              "end_date": "2012-05-07",
+              "filters": [],
+              "group_by": [],
+              "kpi": "registered_rentals",
+              "start_date": "2012-05-01"
+            },
+            "rows": [
+              {
+                "registered_rentals": 35349
+              }
+            ],
+            "snapshot_id": "snap_005d9747b8d645e08c25",
+            "sql": "SELECT round((sum(\"hours\".\"registered_rentals\")), 0) AS \"registered_rentals\" FROM \"hours\" WHERE CAST(\"hours\".\"observation_date\" AS DATE) >= DATE '2012-05-01' AND CAST(\"hours\".\"observation_date\" AS DATE) < DATE '2012-05-07' + INTERVAL 1 DAY",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        }
+      ]
+    },
+    {
+      "dataset": "asset_aviation_airports",
+      "turns": [
+        {
+          "question": "只看澳大利亚（Australia），按行政区统计航空设施记录数。",
+          "reference_from_csv": [
+            {
+              "airport_count": 1,
+              "region": "(FPSOs)"
+            },
+            {
+              "airport_count": 9,
+              "region": "Australian Capital Territory"
+            },
+            {
+              "airport_count": 582,
+              "region": "New South Wales"
+            },
+            {
+              "airport_count": 335,
+              "region": "Northern Territory"
+            },
+            {
+              "airport_count": 741,
+              "region": "Queensland"
+            },
+            {
+              "airport_count": 280,
+              "region": "South Australia"
+            },
+            {
+              "airport_count": 77,
+              "region": "Tasmania"
+            },
+            {
+              "airport_count": 245,
+              "region": "Victoria"
+            },
+            {
+              "airport_count": 525,
+              "region": "Western Australia"
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_2255bdab4c8d4f27b5cf",
+            "request": {
+              "date_grain": null,
+              "end_date": null,
+              "filters": [
+                {
+                  "field": "countries.name",
+                  "op": "eq",
+                  "value": "Australia"
+                }
+              ],
+              "group_by": [
+                "region"
+              ],
+              "kpi": "airport_count",
+              "start_date": null
+            },
+            "rows": [
+              {
+                "airport_count": 1,
+                "region": "(FPSOs)"
+              },
+              {
+                "airport_count": 9,
+                "region": "Australian Capital Territory"
+              },
+              {
+                "airport_count": 582,
+                "region": "New South Wales"
+              },
+              {
+                "airport_count": 335,
+                "region": "Northern Territory"
+              },
+              {
+                "airport_count": 741,
+                "region": "Queensland"
+              },
+              {
+                "airport_count": 280,
+                "region": "South Australia"
+              },
+              {
+                "airport_count": 77,
+                "region": "Tasmania"
+              },
+              {
+                "airport_count": 245,
+                "region": "Victoria"
+              },
+              {
+                "airport_count": 525,
+                "region": "Western Australia"
+              }
+            ],
+            "snapshot_id": "snap_d3c885d837aa4c108546",
+            "sql": "SELECT \"regions\".\"name\" AS \"region\", count(DISTINCT \"airports\".\"id\") AS \"airport_count\" FROM \"airports\" LEFT JOIN \"regions\" ON \"airports\".\"iso_region\" = \"regions\".\"code\" LEFT JOIN \"countries\" ON \"regions\".\"iso_country\" = \"countries\".\"code\" WHERE \"countries\".\"name\" = 'Australia' GROUP BY 1 ORDER BY 1",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        },
+        {
+          "question": "仍只看刚才那个国家，取消按行政区分组，给航空设施记录数合计。",
+          "reference_from_csv": [
+            {
+              "airport_count": 2795
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_4a6b4cb2bcb642acb549",
+            "request": {
+              "date_grain": null,
+              "end_date": null,
+              "filters": [
+                {
+                  "field": "countries.name",
+                  "op": "eq",
+                  "value": "Australia"
+                }
+              ],
+              "group_by": [],
+              "kpi": "airport_count",
+              "start_date": null
+            },
+            "rows": [
+              {
+                "airport_count": 2795
+              }
+            ],
+            "snapshot_id": "snap_d3c885d837aa4c108546",
+            "sql": "SELECT count(DISTINCT \"airports\".\"id\") AS \"airport_count\" FROM \"airports\" LEFT JOIN \"regions\" ON \"airports\".\"iso_region\" = \"regions\".\"code\" LEFT JOIN \"countries\" ON \"regions\".\"iso_country\" = \"countries\".\"code\" WHERE \"countries\".\"name\" = 'Australia'",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        },
+        {
+          "question": "国家照旧，把指标换成起降面记录数，只给总数。",
+          "reference_from_csv": [
+            {
+              "runway_count": 2104
+            }
+          ],
+          "actual_query": {
+            "query_id": "query_756c9d9d12dd4ac3a820",
+            "request": {
+              "date_grain": null,
+              "end_date": null,
+              "filters": [
+                {
+                  "field": "countries.name",
+                  "op": "eq",
+                  "value": "Australia"
+                }
+              ],
+              "group_by": [],
+              "kpi": "runway_count",
+              "start_date": null
+            },
+            "rows": [
+              {
+                "runway_count": 2104
+              }
+            ],
+            "snapshot_id": "snap_d3c885d837aa4c108546",
+            "sql": "SELECT count(*) AS \"runway_count\" FROM \"runways\" LEFT JOIN \"airports\" ON \"runways\".\"airport_ref\" = \"airports\".\"id\" LEFT JOIN \"regions\" ON \"airports\".\"iso_region\" = \"regions\".\"code\" LEFT JOIN \"countries\" ON \"regions\".\"iso_country\" = \"countries\".\"code\" WHERE \"countries\".\"name\" = 'Australia'",
+            "status": "succeeded"
+          },
+          "application_source_cited": true,
+          "model_mentioned_internal_alias": true
+        }
+      ]
+    }
+  ]
+}

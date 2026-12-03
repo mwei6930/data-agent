@@ -61,8 +61,8 @@ def workspace_navigation(settings, *, managed):
         if previous in ROUTES and ROUTES[previous][0] == "分析":
             _, label = ROUTES[previous]
     with st.sidebar:
-        st.markdown("## ◈ Data Agent")
-        st.caption("数据工作区")
+        st.markdown("## ◈ QueryTrail")
+        st.caption("问数溯源")
         if state.get("workspace_section") != section:
             state["workspace_section"] = section
         st.radio(

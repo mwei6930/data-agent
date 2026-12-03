@@ -2,22 +2,24 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data Agent · 项目成果</title>
+<title>QueryTrail · 问数溯源</title>
 <meta name="description" content="用自然语言追问业务指标，查看筛选、计算过程和数据来源。">
 <link rel="stylesheet" href="site/style.css">
 <script src="site/results.js" defer></script><script src="site/app.js" defer></script>
 </head>
 <body>
 <header><div class="wrap">
-<nav aria-label="项目导航"><span>Data Agent</span><div class="links">
+<nav aria-label="项目导航"><span>QueryTrail</span><div class="links">
+<a href="querytrail/">在线试用</a>
 <a href="https://github.com/mwei6930/data-agent">GitHub 源码</a>
 <a href="https://github.com/mwei6930/data-agent/blob/main/docs/evaluation.md">完整评测口径</a>
 </div></nav>
-<div class="hero"><h1>Data Agent</h1><p>用自然语言追问业务指标，查看筛选、计算过程和数据来源。</p><div class="tags"><span>Python</span><span>LangGraph</span><span>Streamlit</span><span>DuckDB</span><span>PostgreSQL</span></div></div>
+<div class="hero"><h1>QueryTrail</h1><p>用自然语言追问业务指标，查看筛选、计算过程和数据来源。</p><div class="tags"><span>Python</span><span>LangGraph</span><span>Streamlit</span><span>DuckDB</span><span>PostgreSQL</span></div></div>
 </div></header>
 <main class="wrap">
 <section aria-labelledby="demo-title">
-<h2 id="demo-title">体验多轮问数</h2>
+<h2 id="demo-title">多轮问数与结果复现</h2>
+<p><a href="querytrail/">打开 QueryTrail 在线试用</a>，亲手切换电商和单车样例、追问、查看 SQL 并下载 CSV。</p>
 <p class="dim">这里回放 Olist 公开数据上的本机实测。脚本提供模型动作，后端执行真实查询和历史证据读取。网页回放不会调用模型。</p>
 <div class="choices" id="examples" role="group" aria-label="回放案例"></div>
 <div class="panel"><div class="split"><div id="dialogue"></div><div id="evidence"></div></div><p class="dim" id="status" role="status"></p></div>

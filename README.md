@@ -1,8 +1,10 @@
-# Data Agent
+# QueryTrail · 问数溯源
 
 用自然语言分析业务数据。用户可以在同一对话里调整指标、日期、筛选或分组，查看实际执行的 SQL 和数据来源，再把结果导出给报表使用。项目覆盖电商交易、小时出行记录和静态航空设施名录。
 
-[运行项目](#本机快速运行) · [三数据集实测与复现](docs/cross-domain.md) · [评测与性能口径](docs/evaluation.md)
+[在线试用](https://mwei6930.github.io/data-agent/querytrail/) · [运行项目](#本机快速运行) · [三数据集实测与复现](docs/cross-domain.md) · [评测与性能口径](docs/evaluation.md)
+
+访客试用页使用电商订单和共享单车合成样例，通过定向问句体验条件继承、只读 SQL 与 CSV 导出。完整模型和业务数据流程见下方复现说明。
 
 ## 实际使用流程
 

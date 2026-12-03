@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用样例体验多轮业务问数、条件继承、只读 SQL 和结果导出。">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>QueryTrail · 问数溯源</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/sql-wasm.js" defer></script>
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="QueryTrail 首页">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>QueryTrail<small>问数溯源</small></span>
+    </a>
+    <nav aria-label="项目链接">
+      <a class="here" href="#workspace" aria-current="page">在线试用</a>
+      <a href="https://github.com/mwei6930/data-agent">项目源码</a>
+    </nav>
+  </header>
+
+  <main id="workspace" class="layout">
+    <section class="primary" aria-labelledby="title">
+      <div class="page-head">
+        <div>
+          <h1 id="title">问数工作台</h1>
+          <p>选择样例问题，再追问筛选、分组或指标。每轮都能查看实际执行的 SQL。</p>
+        </div>
+        <button id="reset" class="quiet" type="button">重置会话</button>
+      </div>
+      <section class="conversation panel" aria-labelledby="conversation-title">
+        <div class="panel-head">
+          <h2 id="conversation-title">当前会话</h2>
+          <span id="turn-count" class="muted"></span>
+        </div>
+        <ol id="turns" class="turns" aria-live="polite"></ol>
+        <div class="composer">
+          <div id="prompts" class="prompts" role="group" aria-label="可用示例问题"></div>
+          <form id="ask">
+            <label class="sr-only" for="question">输入一个样例指令</label>
+            <input id="question" autocomplete="off" maxlength="80" placeholder="例如：只看 SP 州">
+            <button class="accent" type="submit">提交</button>
+          </form>
+          <p id="notice" role="status">正在加载浏览器查询引擎。</p>
+        </div>
+      </section>
+
+      <section class="panel results" aria-labelledby="result-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="result-title">查询结果</h2>
+            <p id="result-scope" class="muted"></p>
+          </div>
+          <button id="export" class="quiet" type="button" disabled>下载 CSV</button>
+        </div>
+        <div class="numbers">
+          <div><span id="metric-name">指标</span><strong id="total">—</strong></div>
+          <div><span>结果行数</span><strong id="row-count">—</strong></div>
+        </div>
+        <div class="presentation" role="group" aria-label="结果视图">
+          <button id="table-tab" class="selected" type="button" aria-pressed="true">数据表</button>
+          <button id="chart-tab" type="button" aria-pressed="false">柱状图</button>
+        </div>
+        <div id="table-view" class="table-view">
+          <table>
+            <thead><tr><th scope="col" id="group-label">范围</th><th scope="col" id="value-label">数值</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div id="chart" class="chart" aria-label="结果对比" hidden></div>
+      </section>
+    </section>
+
+    <aside class="secondary" aria-label="分析条件与证据">
+      <section class="panel side">
+        <h2>分析条件</h2>
+        <label for="dataset">示例数据</label>
+        <select id="dataset">
+          <option value="orders">电商订单</option>
+          <option value="rides">共享单车</option>
+        </select>
+        <dl id="conditions"></dl>
+      </section>
+      <section class="panel side evidence">
+        <h2>执行证据</h2>
+        <p id="engine-status" class="muted">正在加载 SQLite</p>
+        <details id="sql-panel">
+          <summary>查看 SQL 与参数</summary>
+          <pre><code id="sql"></code></pre>
+          <p id="params" class="muted"></p>
+        </details>
+        <p class="note">访客版使用合成样例和固定的指令规则，在浏览器内实际执行只读 SQL。完整项目支持大模型问数与后台指标调查。</p>
+      </section>
+    </aside>
+  </main>
+  <noscript>启用 JavaScript 后可运行样例查询。</noscript>
+</body>
+</html>

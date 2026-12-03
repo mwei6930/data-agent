@@ -54,7 +54,7 @@ from data_agent.trust import show_trust
 from data_agent.visuals import lineage_figure
 from data_agent.workspace_ui import page_navigation, request_page, workspace_navigation
 
-st.set_page_config(page_title="Data Agent", page_icon="◈", layout="wide")
+st.set_page_config(page_title="QueryTrail · 问数溯源", page_icon="◈", layout="wide")
 # All application exports use server-side policy checks; hide unguarded browser controls.
 st.set_option("client.disableDataExport", True)
 st.markdown(
